@@ -11,7 +11,7 @@ npm test
 
 - **Career copy and links:** `src/data/site.ts`
 - **Projects:** `src/data/projects.json`
-- **Posts:** `src/content/blog/*.md(x)`; set `draft: false` to publish. Draft in the vault first.
+- **Posts:** `src/content/blog/*.md(x)`. Draft in the vault first. To publish: set `draft: false`, run `npm run og` (renders `public/og/<slug>.png`, the post's share card), then commit both.
 - **Design tokens:** `src/styles/tokens.css` (Nightfall)
 - **CSP and headers:** `public/_headers`. No inline styles or scripts, or the CSP blocks them.
 
@@ -19,7 +19,7 @@ Cloudflare Workers (static assets, see `wrangler.jsonc`): build command `npm run
 
 ## Social preview image
 
-`public/og.png` (2400×1260) is rendered from `design/og.html`. If the title line changes, edit that file and re-render:
+`public/og.png` (2400×1260) is the site card; post cards come from `npm run og`. Both use `design/og.html`. If the title line changes, edit that file and re-render:
 
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
