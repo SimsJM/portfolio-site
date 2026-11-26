@@ -16,3 +16,12 @@ npm test
 - **CSP and headers:** `public/_headers`. No inline styles or scripts, or the CSP blocks them.
 
 Cloudflare Workers (static assets, see `wrangler.jsonc`): build command `npm run build`, deploy command `npx wrangler deploy`. `_headers` and `404.html` work as on Pages.
+
+## Social preview image
+
+`public/og.png` (2400×1260) is rendered from `design/og.html`. If the title line changes, edit that file and re-render:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --force-device-scale-factor=2 --window-size=1200,630 --screenshot=public/og.png "file://$PWD/design/og.html"
+```
