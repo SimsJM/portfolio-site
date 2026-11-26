@@ -15,4 +15,4 @@ npm test
 - **Design tokens:** `src/styles/tokens.css` (Nightfall)
 - **CSP and headers:** `public/_headers`. No inline styles or scripts, or the CSP blocks them.
 
-Cloudflare Pages: build command `npm run build`, output `dist`.
+Cloudflare Workers (static assets, see `wrangler.jsonc`): build command `npm run build`, deploy command `npx wrangler deploy`. `_headers` and `404.html` work as on Pages.
