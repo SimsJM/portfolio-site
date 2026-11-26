@@ -14,7 +14,7 @@ Quiet, near-black, lots of space. The words carry the page. Chosen from four opt
 | `--line` | `#2a2a28` | `#dddbd4` | Hairline dividers |
 | `--accent` | `#a9c1ab` | `#4f6b52` | Sage. Link underlines, current-page underline, receipt status. Nothing else. |
 
-Dark is the default. Light is used only when the visitor's device prefers it; there is no toggle.
+Dark is the default, and light is used when the visitor's device prefers it. The **lamp** in the header overrides that: off is dark and on is light. The choice is saved in the browser (`public/theme.js` sets `data-theme` on `<html>` before first paint). `--lamp` (0 or 1) drives the lamp's light, so the icon always matches the theme.
 
 ## Type
 
@@ -50,6 +50,7 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 | Back link | `.back.meta` | "← All posts" at the top and bottom of each post |
 | Receipt | `.receipt` (with `.receipt-pop` for the 4242 popup) | The 404 page and the test-card easter egg |
 | Empty state | `.empty` | A list with nothing in it yet |
+| Lamp | `.lamp` | Theme switch: a pendant lamp, an outline when off, with a sage-filled shade and rays when on. Hidden unless JS runs; `aria-pressed` and a label that says what a click does. |
 
 ## Rules
 

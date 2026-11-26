@@ -1,4 +1,5 @@
-/* Nightfall design tokens. Dark first, light for visitors who prefer it. See DESIGN.md.
+/* Nightfall design tokens. Dark first; light when the visitor's device prefers it, or when they
+   switch the lamp on (data-theme on <html>, set by public/theme.js). See DESIGN.md.
    System fonts only, so there are no font files to host (ADR-005). */
 :root {
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
@@ -15,15 +16,27 @@
   --muted: #9a9a94;
   --line: #2a2a28;
   --accent: #a9c1ab;
+  --lamp: 0; /* 0 = lamp off (dark), 1 = lamp on (light) */
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: #f6f5f1;
     --fg: #1a1a18;
     --muted: #6b6b66;
     --line: #dddbd4;
     --accent: #4f6b52;
+    --lamp: 1;
     color-scheme: light;
   }
+}
+/* Same light values, so the lamp wins over a dark device setting. */
+:root[data-theme="light"] {
+  --bg: #f6f5f1;
+  --fg: #1a1a18;
+  --muted: #6b6b66;
+  --line: #dddbd4;
+  --accent: #4f6b52;
+  --lamp: 1;
+  color-scheme: light;
 }

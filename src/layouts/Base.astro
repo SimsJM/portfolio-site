@@ -58,8 +58,8 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <script type="application/ld+json" set:html={jsonLd} is:inline />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" />
+  <script src="/theme.js" is:inline></script>
   <link rel="alternate" type="application/rss+xml" title="Jamie Sims" href="/rss.xml" />
   <script src="/egg.js" is:inline defer></script>
 </head>
@@ -71,6 +71,12 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
         <ul class="nav">
           {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
           {ext.map((l) => <li class={l.wide ? 'wide-only' : undefined}><a class="ext" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
+          <li><button class="lamp" type="button" hidden aria-pressed="false" aria-label="Turn the lamp on (light theme)">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <path class="lamp-body" d="M12 0v4.5M4.5 12.5C4.5 7.6 7.8 4.5 12 4.5s7.5 3.1 7.5 8zM9.8 12.5a2.2 2.2 0 0 0 4.4 0" />
+              <path class="lamp-light" d="M12 16.8v4.2M7.2 15.6l-2.4 3.2M16.8 15.6l2.4 3.2" />
+            </svg>
+          </button></li>
         </ul>
       </nav>
     </header>

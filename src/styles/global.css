@@ -77,6 +77,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .token.string, .token.attr-value, .token.char { color: var(--fg); }
 .token.number, .token.boolean, .token.constant, .token.property, .token.attr-name, .token.tag, .token.function, .token.punctuation, .token.operator { color: var(--muted); }
 
+/* The lamp (theme switch) */
+.lamp { display: inline-flex; padding: 4px; margin: -8px -4px -8px 0; border: 0; background: none; color: var(--muted); cursor: pointer; vertical-align: middle; }
+.lamp:hover { color: var(--fg); }
+.lamp svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.lamp .lamp-light { stroke: var(--accent); opacity: var(--lamp); transition: opacity .2s; }
+.lamp .lamp-body { fill: color-mix(in srgb, var(--accent) calc(var(--lamp) * 35%), transparent); }
+
 /* Finishing touches */
 ::selection { background: var(--accent); color: var(--bg); }
 @media (prefers-reduced-motion: no-preference) {
@@ -95,5 +102,5 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
   .site-head .wide-only { display: none; } /* GitHub and LinkedIn stay in the footer */
   .nav { gap: 6px 18px; }
 }
-@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { a, .lamp .lamp-light { transition: none; } }
 .plain { text-decoration: none; }
