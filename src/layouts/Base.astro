@@ -3,10 +3,18 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { links } from '../data/site';
 
-interface Props { title?: string; description?: string; }
-const { title, description = 'Jamie Sims leads payments infrastructure teams at Checkout.com and builds his own software at home.' } = Astro.props;
+interface Props { title?: string; description?: string; article?: { date: Date }; noindex?: boolean; }
+const { title, description = 'Jamie Sims leads payments infrastructure teams at Checkout.com and builds his own software at home.', article, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · Jamie Sims` : 'Jamie Sims';
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+// Structured data so search engines link this site, LinkedIn and GitHub to one person.
+const person = { '@type': 'Person', name: 'Jamie Sims', url: Astro.site!.href, jobTitle: 'Group Product Manager',
+  worksFor: { '@type': 'Organization', name: 'Checkout.com' }, homeLocation: { '@type': 'Place', name: 'London, UK' },
+  sameAs: [links.linkedin, links.github, links.cv] };
+const jsonLd = JSON.stringify(article
+  ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, datePublished: article.date.toISOString(), url: canonical, author: person }
+  : { '@context': 'https://schema.org', ...person });
 const nav = [
   { href: '/', label: 'About' },
   { href: '/projects/', label: 'Projects' },
@@ -31,9 +39,19 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {noindex && <meta name="robots" content="noindex" />}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Jamie Sims" />
+  <meta property="og:locale" content="en_GB" />
+  {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+  <meta name="twitter:card" content="summary" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <!-- JSON-LD is data, not script, so the CSP doesn't block it. -->
+  <script type="application/ld+json" set:html={jsonLd} is:inline />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Jamie Sims" href="/rss.xml" />
   <script src="/egg.js" is:inline defer></script>
