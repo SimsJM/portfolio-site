@@ -33,7 +33,7 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 ## Layout
 
 - A single centred column, max 960px, with 24px side padding (22px on mobile).
-- Header: the name on the left, the nav on the right, 24px vertical padding.
+- Header: the name on the left, the nav on the right, 24px vertical padding. Under 520px it drops GitHub and LinkedIn (they're in the footer) so the nav fits on one line. Not sticky.
 - Hero: 96px above and 72px below (64 and 56 on mobile).
 - **Rows** are the main component: a hairline above, 40px vertical padding, and a `240px 1fr` grid with a 48px gap. They stack to one column under 700px.
 - Footer: a hairline above, the same links as the header (so long pages need no scroll back up; the header is not sticky), then "London, UK" and RSS in meta style.
@@ -46,7 +46,8 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 | Meta | `.meta` | Footer, tags, dates |
 | Tags | `.tags.meta` | Project tags, as plain text with no pills |
 | Links | `.links` | Project links (GitHub ↗, Read the post) |
-| Prose | `.prose` | Blog post body, max 38em |
+| Prose | `.prose` | Blog post body, max 38em, 18px/1.7. Styles headings, lists (muted markers), quotes (serif, hairline left), inline code (hairline box), code blocks (Prism, accent for keywords only), tables (meta-style headers, hairline rows), images and captions. |
+| Back link | `.back.meta` | "← All posts" at the top and bottom of each post |
 | Receipt | `.receipt` (with `.receipt-pop` for the 4242 popup) | The 404 page and the test-card easter egg |
 | Empty state | `.empty` | A list with nothing in it yet |
 
@@ -54,8 +55,9 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 
 - **No cards, panels, shadows, gradients or rounded corners.** Separate things with hairlines and space.
 - **One accent, used sparingly.** If something new needs emphasis, use size or `--fg` against `--muted` first.
-- **No motion** beyond a colour transition on links, and that's turned off for visitors who prefer reduced motion.
-- **No inline `<style>`, `style=""` or inline `<script>`.** The CSP in `public/_headers` blocks them.
+- **Motion:** a colour transition on links and a soft cross-fade between pages (CSS view transitions). Both are off for visitors who prefer reduced motion.
+- **No inline `<style>`, `style=""` or inline `<script>`.** The CSP in `public/_headers` blocks them. That's why code highlighting uses Prism (classes), not Shiki (inline styles).
+- **Selection** is sage on the background colour.
 - **Accessibility:** visible focus rings (2px accent), `aria-current` on the nav, `lang="en-GB"`, AA contrast in both themes.
 - **External links** get a ↗ and open in a new tab with `rel="noopener"`.
 
