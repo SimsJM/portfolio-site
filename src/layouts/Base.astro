@@ -22,8 +22,8 @@ const nav = [
 ];
 const ext = [
   { href: links.cv, label: 'CV' },
-  { href: links.github, label: 'GitHub' },
-  { href: links.linkedin, label: 'LinkedIn' },
+  { href: links.github, label: 'GitHub', wide: true },
+  { href: links.linkedin, label: 'LinkedIn', wide: true },
 ];
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, ''))) ? 'page' : undefined;
 ---
@@ -57,6 +57,9 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <!-- JSON-LD is data, not script, so the CSP doesn't block it. -->
   <script type="application/ld+json" set:html={jsonLd} is:inline />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
   <link rel="alternate" type="application/rss+xml" title="Jamie Sims" href="/rss.xml" />
   <script src="/egg.js" is:inline defer></script>
 </head>
@@ -67,7 +70,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       <nav aria-label="Main">
         <ul class="nav">
           {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-          {ext.map((l) => <li><a class="ext" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
+          {ext.map((l) => <li class={l.wide ? 'wide-only' : undefined}><a class="ext" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
         </ul>
       </nav>
     </header>

@@ -25,3 +25,5 @@ Cloudflare Workers (static assets, see `wrangler.jsonc`): build command `npm run
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
   --force-device-scale-factor=2 --window-size=1200,630 --screenshot=public/og.png "file://$PWD/design/og.html"
 ```
+
+The Apple touch icon (`public/apple-touch-icon.png`, 180×180) comes from `design/touch-icon.html`, rendered the same way at `--force-device-scale-factor=1 --window-size=180,180`.

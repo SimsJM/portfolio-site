@@ -16,9 +16,12 @@ const image = existsSync(`public/og/${post.id}.png`) ? `/og/${post.id}.png` : un
 <Base title={post.data.title} description={post.data.description} article={{ date: post.data.date }} image={image}>
   <article>
     <div class="hero">
+      <a class="back meta" href="/blog/">← All posts</a>
       <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       <h1>{post.data.title}</h1>
+      <p class="intro">{post.data.description}</p>
     </div>
     <div class="prose"><Content /></div>
+    <p class="post-end"><a class="back meta" href="/blog/">← All posts</a></p>
   </article>
 </Base>
