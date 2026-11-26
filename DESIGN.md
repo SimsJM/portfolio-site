@@ -36,7 +36,7 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 - Header: the name on the left, the nav on the right, 24px vertical padding.
 - Hero: 96px above and 72px below (64 and 56 on mobile).
 - **Rows** are the main component: a hairline above, 40px vertical padding, and a `240px 1fr` grid with a 48px gap. They stack to one column under 700px.
-- Footer: a hairline above, then a row of meta-style text.
+- Footer: a hairline above, the same links as the header (so long pages need no scroll back up; the header is not sticky), then "London, UK" and RSS in meta style.
 
 ## Components
 
