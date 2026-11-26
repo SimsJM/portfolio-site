@@ -17,8 +17,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .hero { padding: 96px 0 72px; display: grid; gap: 24px; }
 .hero h1 { font-size: var(--h1); line-height: 1.1; }
 .lede { font-size: 21px; line-height: 1.45; max-width: 30em; margin: 0; }
-.intro { color: var(--muted); font-size: 19px; max-width: 34em; display: grid; gap: 12px; }
+.intro { color: var(--muted); font-size: 19px; max-width: 34em; margin: 0; }
 .intro p { margin: 0; }
+.intro p + p { margin-top: 12px; }
 .section-title { font-size: 24px; margin-bottom: 8px; }
 .row { display: grid; grid-template-columns: 240px 1fr; gap: 6px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
 .row h2, .row h3 { font-size: 24px; }
@@ -32,7 +33,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .prose h2 { font-size: 28px; margin: 48px 0 12px; }
 .prose img { max-width: 100%; height: auto; }
 .prose pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); font-size: 14px; }
-.site-foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.site-foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; display: grid; gap: 16px; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
 /* Easter eggs: the receipt (4242 and the 404 page). */
 .receipt { font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; border: 1px dashed var(--muted); padding: 20px 24px; max-width: 22em; background: var(--bg); }

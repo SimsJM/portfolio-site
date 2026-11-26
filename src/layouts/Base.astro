@@ -7,7 +7,17 @@ interface Props { title?: string; description?: string; }
 const { title, description = 'Jamie Sims leads payments infrastructure teams at Checkout.com and builds his own software at home.' } = Astro.props;
 const fullTitle = title ? `${title} · Jamie Sims` : 'Jamie Sims';
 const path = Astro.url.pathname;
-const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
+const nav = [
+  { href: '/', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/blog/', label: 'Blog' },
+];
+const ext = [
+  { href: links.cv, label: 'CV' },
+  { href: links.github, label: 'GitHub' },
+  { href: links.linkedin, label: 'LinkedIn' },
+];
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, ''))) ? 'page' : undefined;
 ---
 <!doctype html>
 <!--
@@ -34,19 +44,20 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       <a class="brand" href="/">Jamie Sims</a>
       <nav aria-label="Main">
         <ul class="nav">
-          <li><a href="/" aria-current={current('/')}>About</a></li>
-          <li><a href="/projects/" aria-current={current('/projects')}>Projects</a></li>
-          <li><a href="/blog/" aria-current={current('/blog')}>Blog</a></li>
-          <li><a class="ext" href={links.cv} rel="noopener" target="_blank">CV</a></li>
-          <li><a class="ext" href={links.github} rel="noopener" target="_blank">GitHub</a></li>
-          <li><a class="ext" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+          {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          {ext.map((l) => <li><a class="ext" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
         </ul>
       </nav>
     </header>
     <main><slot /></main>
-    <footer class="site-foot meta">
-      <span>Jamie Sims · London</span>
-      <a href="/rss.xml">RSS</a>
+    <footer class="site-foot">
+      <nav aria-label="Footer">
+        <ul class="nav">
+          {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          {ext.map((l) => <li><a class="ext" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="meta foot-meta"><span>London, UK</span><a href="/rss.xml">RSS</a></div>
     </footer>
   </div>
 </body>
