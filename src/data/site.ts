@@ -1,5 +1,5 @@
 export const links = {
-  cv: 'https://resume.hauuuse.uk',
+  cv: 'https://resume.hauuuse.uk/jamie/jamie-m-sims',
   github: 'https://github.com/SimsJM',
   linkedin: 'https://www.linkedin.com/in/jamie-sims/',
 };
