@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Software Jamie Sims builds at home.">
+  <div class="hero">
+    <h1>Projects</h1>
+    <p class="intro">Things I build at home, mostly on my own homelab. Each one has a post on why I built it.</p>
+  </div>
+  <section aria-label="Projects">
+    {projects.map(({ data: p }) => (
+      <article class="row">
+        <div><h2>{p.title}</h2><div class="tags meta">{p.tags.map((t) => <span>{t}</span>)}</div></div>
+        <div class="body">
+          <p>{p.summary}</p>
+          {(p.github || p.post) && (
+            <div class="links">
+              {p.github && <a href={p.github} rel="noopener" target="_blank">GitHub ↗</a>}
+              {p.post && <a href={`/blog/${p.post}/`}>Read the post</a>}
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

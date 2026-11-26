@@ -1,0 +1,52 @@
+/* Nightfall components. Colours, fonts and spacing come from tokens.css only. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--font-body); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; transition: color .15s; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+.meta { font-family: var(--font-meta); text-transform: var(--meta-case); letter-spacing: var(--meta-track); font-size: 12px; color: var(--muted); }
+.site-head { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: baseline; padding: 24px 0; }
+.brand { font-family: var(--font-display); font-size: 18px; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--fg); }
+.nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); }
+.nav .ext::after { content: " ↗"; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); text-wrap: balance; margin: 0; }
+.hero { padding: 96px 0 72px; display: grid; gap: 24px; }
+.hero h1 { font-size: var(--h1); line-height: 1.1; }
+.lede { font-size: 21px; line-height: 1.45; max-width: 30em; margin: 0; }
+.intro { color: var(--muted); font-size: 19px; max-width: 34em; display: grid; gap: 12px; }
+.intro p { margin: 0; }
+.section-title { font-size: 24px; margin-bottom: 8px; }
+.row { display: grid; grid-template-columns: 240px 1fr; gap: 6px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
+.row h2, .row h3 { font-size: 24px; }
+.row .caption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 6px; }
+.row .body { max-width: 34em; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.row .body p { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+.empty { color: var(--muted); padding: 40px 0; border-top: 1px solid var(--line); }
+.prose { max-width: 38em; }
+.prose h2 { font-size: 28px; margin: 48px 0 12px; }
+.prose img { max-width: 100%; height: auto; }
+.prose pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); font-size: 14px; }
+.site-foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+/* Easter eggs: the receipt (4242 and the 404 page). */
+.receipt { font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; border: 1px dashed var(--muted); padding: 20px 24px; max-width: 22em; background: var(--bg); }
+.receipt .status { font-size: 20px; color: var(--accent); }
+.receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 12px 0 0; }
+.receipt dt { color: var(--muted); }
+.receipt dd { margin: 0; text-align: right; }
+.receipt-pop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 20; cursor: pointer; }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 22px 64px; }
+  .hero { padding: 64px 0 56px; }
+  .row { grid-template-columns: 1fr; padding: 32px 0; }
+}
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+.plain { text-decoration: none; }

@@ -1,0 +1,32 @@
+/* Nightfall — Your earlier brief. Near-black, Iowan serif, system sans, sage accent, hairline rows.
+   Fonts: self-host in production (ADR-003). */
+:root {
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: -apple-system, 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-meta: -apple-system, 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-track: -0.01em;
+  --meta-case: uppercase;
+  --meta-track: 0.14em;
+  --radius: 0;
+  --card-border: 0;
+  --h1: clamp(2.25rem, 6vw, 3.4rem);
+  --bg: #111111;
+  --surface: #111111;
+  --fg: #ece9e2;
+  --muted: #9a9a94;
+  --line: #2a2a28;
+  --accent: #a9c1ab;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+  --bg: #f6f5f1;
+  --surface: #f6f5f1;
+  --fg: #1a1a18;
+  --muted: #6b6b66;
+  --line: #dddbd4;
+  --accent: #4f6b52;
+    color-scheme: light;
+  }
+}

@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      all: { patterns: ['*'] }
+    ignore:
+      # Astro majors are upgraded on purpose, not by a bot (ADR-001).
+      - dependency-name: astro
+        update-types: ['version-update:semver-major']

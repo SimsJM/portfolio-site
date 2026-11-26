@@ -1,0 +1,11 @@
+[
+  { "id": "second-brain", "order": 1, "title": "Second Brain",
+    "summary": "A research wiki that files, links and checks what I read. AI agents keep it tidy; I write the thinking.",
+    "tags": ["Agents", "MCP", "Obsidian"] },
+  { "id": "whereabouts", "order": 2, "title": "Whereabouts",
+    "summary": "Self-hosted home inventory. Ask where something is and it tells you which room, shelf and box.",
+    "tags": ["Self-hosted", "Voice", "QR"], "github": "https://github.com/SimsJM/whereabouts" },
+  { "id": "software-factory", "order": 3, "title": "Software Factory",
+    "summary": "A team of AI agents that takes a ticket to a reviewed pull request, set up once and reused across projects.",
+    "tags": ["Agents", "CI", "Paperclip"] }
+]

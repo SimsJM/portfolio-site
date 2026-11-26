@@ -1,0 +1,54 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { links } from '../data/site';
+
+interface Props { title?: string; description?: string; }
+const { title, description = 'Jamie Sims leads payments infrastructure teams at Checkout.com and builds his own software at home.' } = Astro.props;
+const fullTitle = title ? `${title} · Jamie Sims` : 'Jamie Sims';
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
+---
+<!doctype html>
+<!--
+  You read the source. So do I.
+  Everything here is on GitHub: https://github.com/SimsJM
+  Try typing a test card number.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Jamie Sims" href="/rss.xml" />
+  <script src="/egg.js" is:inline defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="/">Jamie Sims</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="/" aria-current={current('/')}>About</a></li>
+          <li><a href="/projects/" aria-current={current('/projects')}>Projects</a></li>
+          <li><a href="/blog/" aria-current={current('/blog')}>Blog</a></li>
+          <li><a class="ext" href={links.cv} rel="noopener" target="_blank">CV</a></li>
+          <li><a class="ext" href={links.github} rel="noopener" target="_blank">GitHub</a></li>
+          <li><a class="ext" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-foot meta">
+      <span>Jamie Sims · London</span>
+      <span>No cookies, no tracking</span>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+  </div>
+</body>
+</html>

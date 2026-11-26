@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { career } from '../data/site';
+---
+<Base>
+  <div class="hero">
+    <h1>Jamie Sims</h1>
+    <p class="lede">I lead payments infrastructure teams at Checkout.com, and build my own software at home.</p>
+    <div class="intro">
+      <p>I've spent eight years in payments: issuing, processing, settlement and Open Banking, mostly for fintechs and banks. I'm now at Checkout.com, leading payments infrastructure teams.</p>
+      <p>At home I run a small Proxmox cluster. It started as a way to learn infrastructure and AI first hand, and it now runs most of the things I build. <a href="/projects/">See the projects</a>.</p>
+    </div>
+  </div>
+  <section aria-label="Career">
+    {career.map((r) => (
+      <div class="row">
+        <div><h2>{r.company}</h2><div class="caption">{r.caption}</div></div>
+        <div class="body"><p>{r.text}</p></div>
+      </div>
+    ))}
+  </section>
+</Base>
