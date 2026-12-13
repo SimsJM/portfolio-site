@@ -8,7 +8,7 @@ export const links = {
 export const career = [
   { company: 'Checkout.com', caption: 'Staff Product Manager, then Group Product Manager · 2023 to now',
     // Career text is rendered as HTML so a role can carry an inline link; keep it to <a class="ext"> only.
-    text: 'I lead the Account &amp; Identity group. Before that I led Checkout’s <a class="ext" href="https://www.checkout.com/newsroom/checkout-com-records-triple-digit-us-growth-and-launches-new-products-to-support-merchants-across-north-america" rel="noopener" target="_blank">Platforms launch</a>, after a short stint on Pay to Bank. I joined to lead Issuing Finance, took it to general availability and built out our Processor Only capability.' },
+    text: 'I lead the Account &amp; Identity group. Before that I led Checkout’s <a class="ext" href="https://www.checkout.com/newsroom/checkout-com-records-triple-digit-us-growth-and-launches-new-products-to-support-merchants-across-north-america" rel="noopener" target="_blank">Platforms launch</a>, after a short stint leading the Pay to Bank group, building out US payment rails. I joined to lead Issuing Finance, taking the Issuing product to GA, and designed and built out our Processor Only product.' },
   { company: 'Thought Machine', caption: 'Senior Product Manager · 2022 to 2023',
     text: 'I built out card processing for Vault Payments, taking it from scheme certification to go-to-market and landing its first pilot customer.' },
   { company: 'Thredd', caption: 'Product Manager, Developer Experience · 2020 to 2022',
