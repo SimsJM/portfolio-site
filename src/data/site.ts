@@ -8,15 +8,15 @@ export const links = {
 export const career = [
   { company: 'Checkout.com', caption: 'Staff Product Manager, then Group Product Manager · 2023 to now',
     // Career text is rendered as HTML so a role can carry an inline link; keep it to <a class="ext"> only.
-    text: 'I lead the Account &amp; Identity group. Before that I led Checkout’s <a class="ext" href="https://www.checkout.com/newsroom/checkout-com-records-triple-digit-us-growth-and-launches-new-products-to-support-merchants-across-north-america" rel="noopener" target="_blank">Platforms launch</a>, after a short stint leading the Pay to Bank group, building out US payment rails. I joined to lead Issuing Finance, taking the Issuing product to GA, and designed and built out our Processor Only product.' },
+    text: 'I lead the Account &amp; Identity group. Before that I led Checkout’s <a class="ext" href="https://www.checkout.com/newsroom/checkout-com-records-triple-digit-us-growth-and-launches-new-products-to-support-merchants-across-north-america" rel="noopener" target="_blank">Platforms launch</a>, and before that the Pay to Bank group, building US payment rails. I joined to lead Issuing Finance, where I took the Issuing product to general availability and designed our Processor Only product.' },
   { company: 'Thought Machine', caption: 'Senior Product Manager · 2022 to 2023',
-    text: 'I built out card processing for Vault Payments, taking it from scheme certification to go-to-market and landing its first pilot customer.' },
+    text: "I led card processing for Vault Payments, Thought Machine's payments engine, from scheme certification to go-to-market and its first pilot customer." },
   { company: 'Thredd', caption: 'Product Manager, Developer Experience · 2020 to 2022',
     text: 'I rebuilt the developer portal and sandbox, and shaped the first REST APIs for card issuing.' },
   { company: 'Yapily', caption: 'Product Manager · 2019 to 2020',
-    text: "I led the rebuild of the Yapily dashboard, alongside the company's first machine learning products." },
+    text: "I led the rebuild of the Yapily dashboard and the company's first machine learning products." },
   { company: 'Bud Financial', caption: 'Technical Delivery Manager · 2019',
-    text: "Proofs of concept for a Tier 1 bank and an investment client, built on Bud's enrichment API." },
+    text: "I ran proofs of concept for a Tier 1 bank and an investment client, built on Bud's enrichment API." },
   { company: 'ANDigital and KPMG UK', caption: 'Product consulting · 2014 to 2019',
     text: "Consulting roles, first on KPMG's graduate programme and then at ANDigital, where I designed the identity and access strategy for a large insurer. Before that, Psychology and Philosophy at the University of Nottingham." },
 ];
