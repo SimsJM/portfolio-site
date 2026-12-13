@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T22:08:59+00:00",
+  "generatedAt": "2026-12-13T22:21:56+00:00",
   "title": "Design System: Nightfall",
   "extensions": {
     "colorMeta": {
@@ -288,6 +288,14 @@
       "description": "Sentence-case navigation back to the blog; never styled as a label above the title.",
       "html": "<a class=\"ds-back\" href=\"#\">← All posts</a>",
       "css": ".ds-back { display: inline-block; padding: 10px 0; font: 14px/1.5 -apple-system, 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; color: var(--muted, #9a9a94); text-decoration: none; background: var(--bg, #111111); } .ds-back:hover { color: var(--fg, #ece9e2); } .ds-back:focus-visible { outline: 2px solid var(--accent, #a9c1ab); outline-offset: 3px; }"
+    },
+    {
+      "name": "Projects ledger",
+      "kind": "custom",
+      "refersTo": "projects-ledger",
+      "description": "Projects index: one ruled line per project, name | summary and links | tags (right-aligned, label style).",
+      "html": "<section class=\"ds-ledger\"><article class=\"ds-ledger-row\"><h2>Whereabouts</h2><div class=\"ds-ledger-main\"><p>Self-hosted home inventory. Ask where something is and it tells you which room, shelf and box.</p><a href=\"#\">GitHub ↗</a></div><ul class=\"ds-ledger-tags\"><li>Self-hosted</li><li>Voice</li><li>QR</li></ul></article></section>",
+      "css": ".ds-ledger { border-bottom: 1px solid var(--line, #333331); background: var(--bg, #111111); color: var(--fg, #ece9e2); font: 17px/1.65 -apple-system, 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; } .ds-ledger-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 150px; gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--line, #333331); align-items: baseline; } .ds-ledger-row h2 { font: 400 22px/1.25 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; letter-spacing: -0.01em; margin: 0; } .ds-ledger-main { display: grid; gap: 8px; } .ds-ledger-main p { margin: 0; } .ds-ledger-main a { color: inherit; font-size: 15px; text-decoration-color: var(--accent, #a9c1ab); text-underline-offset: 3px; justify-self: start; } .ds-ledger-main a:focus-visible { outline: 2px solid var(--accent, #a9c1ab); outline-offset: 3px; } .ds-ledger-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-items: end; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #9a9a94); }"
     }
   ],
   "narrative": {

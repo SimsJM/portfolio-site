@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design/og.html"
+        ],
+        "createdAt": "2026-12-13T22:21:56.771Z",
+        "reason": "Claude, measured: og.html text is #ece9e2 (15.6:1), #9a9a94 (6.7:1) and #a9c1ab (9.8:1) on #111 under a near-black radial gradient the detector can't resolve; offline share-card source, not a served page"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design/touch-icon.html"
+        ],
+        "createdAt": "2026-12-13T22:21:56.783Z",
+        "reason": "Claude, measured: #ece9e2 on #111111 is 15.6:1; offline icon source, not a served page"
+      }
+    ]
+  }
+}
