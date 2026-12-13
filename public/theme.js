@@ -9,7 +9,7 @@
   function sync() {
     var on = current() === 'light';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = on ? '#f6f5f1' : '#111111';
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim() || (on ? '#f6f5f1' : '#111111');
     var b = document.querySelector('.lamp');
     if (b) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Turn the lamp off (dark theme)' : 'Turn the lamp on (light theme)'); }
   }

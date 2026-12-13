@@ -14,7 +14,7 @@
   --bg: #111111;
   --fg: #ece9e2;
   --muted: #9a9a94;
-  --line: #2a2a28;
+  --line: #333331;
   --accent: #a9c1ab;
   --lamp: 0; /* 0 = lamp off (dark), 1 = lamp on (light) */
   color-scheme: dark;
@@ -24,7 +24,7 @@
     --bg: #f6f5f1;
     --fg: #1a1a18;
     --muted: #6b6b66;
-    --line: #dddbd4;
+    --line: #d6d4cc;
     --accent: #4f6b52;
     --lamp: 1;
     color-scheme: light;
@@ -35,7 +35,7 @@
   --bg: #f6f5f1;
   --fg: #1a1a18;
   --muted: #6b6b66;
-  --line: #dddbd4;
+  --line: #d6d4cc;
   --accent: #4f6b52;
   --lamp: 1;
   color-scheme: light;

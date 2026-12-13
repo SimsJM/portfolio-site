@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { career, outside } from '../data/site';
+import { career, outside, links } from '../data/site';
 ---
 <Base>
   <div class="hero">
@@ -22,4 +22,5 @@ import { career, outside } from '../data/site';
       <div class="body"><p>{outside.text}</p></div>
     </div>
   </section>
+  <p class="signoff">The best way to reach me is on <a class="ext" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a>.</p>
 </Base>
