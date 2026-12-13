@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { career } from '../data/site';
+import { career, outside } from '../data/site';
 ---
 <Base>
   <div class="hero">
@@ -18,5 +18,9 @@ import { career } from '../data/site';
         <div class="body"><p>{r.text}</p></div>
       </div>
     ))}
+    <div class="row">
+      <div><h2>{outside.heading}</h2><div class="caption">{outside.caption}</div></div>
+      <div class="body"><p>{outside.text}</p></div>
+    </div>
   </section>
 </Base>

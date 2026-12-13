@@ -9,7 +9,7 @@ const fullTitle = title ? `${title} · Jamie Sims` : 'Jamie Sims';
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 // Structured data so search engines link this site, LinkedIn and GitHub to one person.
-const person = { '@type': 'Person', name: 'Jamie Sims', url: Astro.site!.href, jobTitle: 'Group Product Manager',
+const person = { '@type': 'Person', name: 'Jamie Sims', url: Astro.site!.href, jobTitle: 'Product leader, builder and payments nerd',
   worksFor: { '@type': 'Organization', name: 'Checkout.com' }, homeLocation: { '@type': 'Place', name: 'London, UK' },
   sameAs: [links.linkedin, links.github, links.cv] };
 const jsonLd = JSON.stringify(article
