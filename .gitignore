@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Impeccable live-mode session state (keep the config)
+.impeccable/live/*
+!.impeccable/live/config.json

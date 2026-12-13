@@ -6,13 +6,12 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <Base title="Projects" description="Software Jamie Sims builds at home.">
   <div class="hero">
     <h1>Projects</h1>
-    <p class="intro">Things I build at home, mostly on my own homelab. I'm writing up each one on the blog.</p>
   </div>
-  <section aria-label="Projects">
+  <section aria-label="Projects" class="ledger">
     {projects.map(({ data: p }) => (
-      <article class="row">
-        <div><h2>{p.title}</h2><div class="tags meta">{p.tags.map((t) => <span>{t}</span>)}</div></div>
-        <div class="body">
+      <article class="ledger-row">
+        <h2>{p.title}</h2>
+        <div class="ledger-main">
           <p>{p.summary}</p>
           {(p.github || p.post) && (
             <div class="links">
@@ -21,6 +20,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             </div>
           )}
         </div>
+        <ul class="ledger-tags meta">{p.tags.map((t) => <li>{t}</li>)}</ul>
       </article>
     ))}
   </section>

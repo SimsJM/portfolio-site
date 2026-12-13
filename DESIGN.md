@@ -185,8 +185,11 @@ Square everything (`rounded.none`). Lines are 1px hairlines in the seam colour. 
 ### Navigation
 Plain text links in quiet text; hover and the current page switch to text colour, and the current page gets a sage underline (`aria-current="page"`). External links (CV, GitHub, LinkedIn) carry a ↗ and open in a new tab. The lamp ends the header nav.
 
-### Career and project rows
-Set, not built. A hairline, the name in serif on the left with its caption below (job title in text colour, dates in monospace), the text on the right. The current role's dates are Lamplight Sage: the One Lamp on About. Project rows carry tags in label style and optional "GitHub ↗" and "Read the post" links. A role's text may carry one inline link.
+### Career rows
+Set, not built. A hairline, the name in serif on the left with its caption below (job title in text colour, dates in monospace), the text on the right. The current role's dates are Lamplight Sage: the One Lamp on About. A role's text may carry one inline link.
+
+### Projects ledger
+A ledger index, chosen from three generated variants (2026-12-13). One ruled line per project in three columns (`200px | 1fr | 150px`, 40px gap, 28px vertical padding): the name in serif (22px), the summary with optional "GitHub ↗" and "Read the post" links, and the tags as a right-aligned column in label style. A closing hairline ends the list. Under 700px it stacks, with the tags in a row underneath. The page title stands alone: no intro line.
 
 ### Lamp (theme switch)
 A pendant-lamp icon drawn as a 24px SVG in a 36px button. Off (dark theme) is an outline; on (light theme) fills the shade with sage at 35% and shows three rays in sage. A `--lamp` token (0 or 1) drives the light, so the icon always matches the theme. It is hidden unless its script runs, has `aria-pressed` and a label saying what a click does, and remembers the choice. The script loads before first paint, so there is no flash.

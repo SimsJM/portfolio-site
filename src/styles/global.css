@@ -42,6 +42,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .post-item p { margin: 0; color: var(--muted); }
 .row .body { max-width: 34em; min-width: 0; display: grid; gap: 12px; align-content: start; }
 .row .body p { margin: 0; }
+/* Projects: a ledger index. Name | summary and links | tags, one ruled line per project. */
+.ledger { border-bottom: 1px solid var(--line); }
+.ledger-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 150px; gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.ledger-row h2 { font-size: 22px; line-height: 1.25; }
+.ledger-main { display: grid; gap: 8px; min-width: 0; }
+.ledger-main p { margin: 0; max-width: 34em; }
+.ledger-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-items: end; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
 .empty { color: var(--muted); padding: 40px 0; border-top: 1px solid var(--line); }
@@ -121,6 +128,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
   .wrap { padding: 0 22px 64px; }
   .hero { padding: 64px 0 56px; }
   .row { grid-template-columns: 1fr; padding: 32px 0; }
+  .ledger-row { grid-template-columns: 1fr; gap: 6px; }
+  .ledger-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .row:not(.row-current) { padding: 26px 0; }
   .row-current { padding: 36px 0 40px; }
   .row-current h2 { font-size: 25px; }
