@@ -12,7 +12,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--fg); }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); }
-.nav .ext::after { content: " ↗"; }
+.nav .ext::after, .row .ext::after { content: " ↗"; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); text-wrap: balance; margin: 0; }
 .hero { padding: 96px 0 72px; display: grid; gap: 24px; }
 .hero h1 { font-size: var(--h1); line-height: 1.1; }

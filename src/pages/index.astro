@@ -15,7 +15,7 @@ import { career, outside } from '../data/site';
     {career.map((r) => (
       <div class="row">
         <div><h2>{r.company}</h2><div class="caption">{r.caption}</div></div>
-        <div class="body"><p>{r.text}</p></div>
+        <div class="body"><p set:html={r.text} /></div>
       </div>
     ))}
     <div class="row">

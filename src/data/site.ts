@@ -7,7 +7,8 @@ export const links = {
 // Role descriptions describe the role only: no metrics, team sizes or customer names (ADR-004).
 export const career = [
   { company: 'Checkout.com', caption: 'Staff Product Manager, then Group Product Manager · 2023 to now',
-    text: 'I joined to lead Issuing Finance, took it to general availability and built out our Processor Only capability. After a short stint on Pay to Bank, I moved across to lead the Platforms launch.' },
+    // Career text is rendered as HTML so a role can carry an inline link; keep it to <a class="ext"> only.
+    text: 'I lead the Account &amp; Identity group. Before that I led Checkout’s <a class="ext" href="https://www.checkout.com/newsroom/checkout-com-records-triple-digit-us-growth-and-launches-new-products-to-support-merchants-across-north-america" rel="noopener" target="_blank">Platforms launch</a>, after a short stint on Pay to Bank. I joined to lead Issuing Finance, took it to general availability and built out our Processor Only capability.' },
   { company: 'Thought Machine', caption: 'Senior Product Manager · 2022 to 2023',
     text: 'I built out card processing for Vault Payments, taking it from scheme certification to go-to-market and landing its first pilot customer.' },
   { company: 'Thredd', caption: 'Product Manager, Developer Experience · 2020 to 2022',
@@ -16,10 +17,8 @@ export const career = [
     text: "I led the rebuild of the Yapily dashboard, alongside the company's first machine learning products." },
   { company: 'Bud Financial', caption: 'Technical Delivery Manager · 2019',
     text: "Proofs of concept for a Tier 1 bank and an investment client, built on Bud's enrichment API." },
-  { company: 'ANDigital', caption: 'Senior Product Consultant · 2017 to 2019',
-    text: 'I designed the identity and access strategy for a large insurer, including a new way for its customers to sign in.' },
-  { company: 'KPMG UK', caption: 'Product Analyst, Graduate Programme · 2014 to 2017',
-    text: 'Where it started. Before that, Psychology and Philosophy at the University of Nottingham.' },
+  { company: 'ANDigital and KPMG UK', caption: 'Product consulting · 2014 to 2019',
+    text: "Consulting roles, first on KPMG's graduate programme and then at ANDigital, where I designed the identity and access strategy for a large insurer. Before that, Psychology and Philosophy at the University of Nottingham." },
 ];
 
 // Shown after the career rows.
