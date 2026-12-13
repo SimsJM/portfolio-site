@@ -12,9 +12,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
   <section aria-label="Posts">
     {posts.length === 0 && <p class="empty">The first post is on its way.</p>}
     {posts.map((p) => (
-      <article class="row">
-        <div><time class="caption" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></div>
-        <div class="body"><h2><a href={`/blog/${p.id}/`} class="plain">{p.data.title}</a></h2><p>{p.data.description}</p></div>
+      <article class="post-item">
+        <h2><a href={`/blog/${p.id}/`} class="plain">{p.data.title}</a></h2>
+        <p>{p.data.description}</p>
+        <time class="caption dates" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
       </article>
     ))}
   </section>

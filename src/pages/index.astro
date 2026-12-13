@@ -4,19 +4,21 @@ import { career, outside, links } from '../data/site';
 ---
 <Base>
   <div class="hero">
-    <h1>Jamie Sims</h1>
-    <p class="lede">I lead product teams at Checkout.com. At home I’m a “<a href="/projects/">weekend engineer</a>”.</p>
+    <h1 class="statement">I lead product teams at Checkout.com. <span class="soft">At home I’m a “<a href="/projects/">weekend engineer</a>”.</span></h1>
     <div class="intro">
       <p>I've worked in payments since 2019: issuing, processing, settlement and Open Banking, mostly for fintechs and banks.</p>
     </div>
   </div>
   <section aria-label="Career">
-    {career.map((r) => (
-      <div class="row">
-        <div><h2>{r.company}</h2><div class="caption">{r.caption}</div></div>
+    {career.map((r, i) => {
+      const [role, dates] = r.caption.split(' · ');
+      return (
+      <div class={i === 0 ? 'row row-current' : 'row'}>
+        <div><h2>{r.company}</h2><div class="caption"><span class="role">{role}</span><br /><span class="dates">{dates}</span></div></div>
         <div class="body"><p set:html={r.text} /></div>
       </div>
-    ))}
+      );
+    })}
     <div class="row">
       <div><h2>{outside.heading}</h2><div class="caption">{outside.caption}</div></div>
       <div class="body"><p>{outside.text}</p></div>

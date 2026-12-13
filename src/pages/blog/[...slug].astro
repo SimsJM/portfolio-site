@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { formatDate } from '../../data/site';
+import { formatDate, links } from '../../data/site';
 import { existsSync } from 'node:fs';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const brief = (p) => p && { href: `/blog/${p.id}/`, title: p.data.title };
+  // Newest first, so the next item in the list is the older post.
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: brief(posts[i - 1]), older: brief(posts[i + 1]) } }));
 }
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 // Card from `npm run og`; falls back to the site card if it hasn't been rendered.
 const image = existsSync(`public/og/${post.id}.png`) ? `/og/${post.id}.png` : undefined;
@@ -16,12 +18,21 @@ const image = existsSync(`public/og/${post.id}.png`) ? `/og/${post.id}.png` : un
 <Base title={post.data.title} description={post.data.description} article={{ date: post.data.date }} image={image}>
   <article>
     <div class="hero">
-      <a class="back meta" href="/blog/">← All posts</a>
+      <a class="back" href="/blog/">← All posts</a>
       <h1>{post.data.title}</h1>
       <p class="intro">{post.data.description}</p>
-      <time class="caption" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <time class="caption dates" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
     </div>
     <div class="prose"><Content /></div>
-    <p class="post-end"><a class="back meta" href="/blog/">← All posts</a></p>
+    <footer class="post-end">
+      {(older || newer) && (
+        <nav class="post-nav" aria-label="More posts">
+          {older && <a class="post-nav-link" href={older.href} rel="prev"><span class="caption">Older</span><span class="post-nav-title">{older.title}</span></a>}
+          {newer && <a class="post-nav-link post-nav-newer" href={newer.href} rel="next"><span class="caption">Newer</span><span class="post-nav-title">{newer.title}</span></a>}
+        </nav>
+      )}
+      <p class="post-signoff">If you’d like to talk about any of this, I’m on <a class="ext" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a>.</p>
+      <a class="back" href="/blog/">← All posts</a>
+    </footer>
   </article>
 </Base>

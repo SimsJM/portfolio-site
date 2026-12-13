@@ -24,8 +24,10 @@ Dark is the default, and light is used when the visitor's device prefers it. The
 | Body | `--font-body`: the system sans | 17px / 1.65 (16px under 700px) | Max width about 34em |
 | Lede (title line) | body | 21px / 1.45 | `--fg` |
 | Intro | body | 19px | `--muted` |
-| Caption | body | 14px / 1.5 | `--muted`, 6px above |
-| Meta (footer, tags, dates) | `--font-meta` | 12px | Uppercase, tracking 0.14em, `--muted` |
+| Caption | body | 14px / 1.5 | `--muted`, 6px above. In career rows the job title (`.role`) is `--fg` so seniority reads clearly; the dates stay quiet. |
+| Dates (`.dates`) | system monospace | 13px, tabular numerals | Dates are data, so they borrow the receipt's monospace. The current role's dates are sage: the one accent on About. |
+| About headline (`.statement`) | display | 26 to 34px / 1.3 | The title line is the H1, in two tones (the "at home" half is `--muted`), like the share card. Quietly confident, not a banner. The name lives in the header. |
+| Meta (footer, tags) | `--font-meta` | 12px | Uppercase, tracking 0.14em, `--muted`. Never above a heading: no eyebrow labels. |
 | Receipt (easter eggs) | system monospace | 14px | Only used for the receipts |
 
 System fonts only, with no web fonts. The serif looks slightly different on Windows (Palatino) and Android (Georgia or the default serif), and that's accepted.
@@ -42,12 +44,15 @@ System fonts only, with no web fonts. The serif looks slightly different on Wind
 
 | Component | Class | Used for |
 |---|---|---|
-| Row | `.row` with `.caption` and `.body` | Career roles, projects, blog list |
+| Row | `.row` with `.caption` and `.body` | Career roles and projects. `.row-current` (the live role) gets slightly more space and a larger company name. |
 | Meta | `.meta` | Footer, tags, dates |
 | Tags | `.tags.meta` | Project tags, as plain text with no pills |
 | Links | `.links` | Project links (GitHub ↗, Read the post) |
 | Prose | `.prose` | Blog post body, max 38em, 18px/1.7. Styles headings, lists (muted markers), quotes (serif, hairline left), inline code (hairline box), code blocks (Prism, accent for keywords only), tables (meta-style headers, hairline rows), images and captions. |
-| Back link | `.back.meta` | "← All posts" at the top and bottom of each post |
+| Back link | `.back` | "← All posts", sentence case at 14px (not a label above the title) |
+| Post ending | `.post-end` | Hairline, then Older/Newer links (serif titles), a LinkedIn sign-off and the back link |
+| Sign-off | `.signoff` | About ends with "The best way to reach me is on LinkedIn" |
+| Post list | `.post-item` | Blog index: one column, title, description, date (no date gutter) |
 | Receipt | `.receipt` (with `.receipt-pop` for the 4242 popup) | The 404 page and the test-card easter egg |
 | Empty state | `.empty` | A list with nothing in it yet |
 | Lamp | `.lamp` | Theme switch: a pendant lamp, an outline when off, with a sage-filled shade and rays when on. Hidden unless JS runs; `aria-pressed` and a label that says what a click does. |
