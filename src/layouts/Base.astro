@@ -4,7 +4,7 @@ import '../styles/global.css';
 import { links } from '../data/site';
 
 interface Props { title?: string; description?: string; article?: { date: Date }; noindex?: boolean; image?: string; }
-const { title, description = 'Jamie Sims leads payments infrastructure teams at Checkout.com and builds his own software at home.', article, noindex = false, image = '/og.png' } = Astro.props;
+const { title, description = 'Jamie Sims leads product teams at Checkout.com. At home he’s a “weekend engineer”, building his own software.', article, noindex = false, image = '/og.png' } = Astro.props;
 const fullTitle = title ? `${title} · Jamie Sims` : 'Jamie Sims';
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
@@ -51,7 +51,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <meta property="og:image" content={new URL(image, Astro.site).href} />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
-  <meta property="og:image:alt" content={image === '/og.png' ? 'Jamie Sims. I lead payments infrastructure teams at Checkout.com, and build my own software at home.' : `${title} · Jamie Sims`} />
+  <meta property="og:image:alt" content={image === '/og.png' ? 'Jamie Sims. I lead product teams at Checkout.com. At home I’m a “weekend engineer”.' : `${title} · Jamie Sims`} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="sitemap" href="/sitemap.xml" />
   <!-- JSON-LD is data, not script, so the CSP doesn't block it. -->
